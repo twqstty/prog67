@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>Offline-first PWA — Задачи (IndexedDB + Outbox)</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Offline-first Задачи</h1>
+          <p class="subtitle">Local-first CRUD поверх IndexedDB, очереди Outbox и Service Worker</p>
+        </div>
+
+        <div class="status-bar">
+          <span id="network-badge" class="status-pill status-online">
+            <span class="dot"></span>
+            <span id="network-label">Онлайн</span>
+          </span>
+
+          <span id="outbox-badge" class="status-pill status-queue" title="Количество операций в очереди outbox">
+            Очередь outbox: <strong id="outbox-count">0</strong>
+          </span>
+
+          <span id="sw-badge" class="status-pill status-sw">SW: проверка...</span>
+
+          <button id="sync-btn" type="button" class="btn btn-secondary">
+            Синхронизировать
+          </button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="card tasks-card">
+          <form id="task-form" class="task-form" autocomplete="off">
+            <input
+              id="task-input"
+              type="text"
+              placeholder="Новая задача (работает даже в офлайне)..."
+              maxlength="160"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Добавить</button>
+          </form>
+
+          <div class="toolbar">
+            <div class="filters" role="tablist" aria-label="Фильтр задач">
+              <button type="button" class="filter-btn active" data-filter="all">Все</button>
+              <button type="button" class="filter-btn" data-filter="active">Активные</button>
+              <button type="button" class="filter-btn" data-filter="completed">Выполненные</button>
+            </div>
+            <span id="tasks-summary" class="tasks-summary">Всего: 0</span>
+          </div>
+
+          <ul id="task-list" class="task-list" aria-live="polite"></ul>
+          <p id="empty-state" class="empty-state">
+            Задач пока нет. Добавьте первую задачу — она сразу сохранится в IndexedDB.
+          </p>
+        </section>
+
+        <aside class="card log-card">
+          <div class="log-header">
+            <h2>Журнал синхронизации</h2>
+            <button id="clear-log-btn" type="button" class="btn btn-ghost">Очистить</button>
+          </div>
+          <ul id="sync-log" class="sync-log" aria-live="polite"></ul>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

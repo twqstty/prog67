@@ -1,0 +1,16 @@
+{
+  "name": "Offline-first PWA Задачи",
+  "short_name": "Задачи PWA",
+  "description": "Local-first трекер задач с IndexedDB, очередью Outbox и Service Worker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
